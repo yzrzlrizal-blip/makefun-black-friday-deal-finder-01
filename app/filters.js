@@ -12,12 +12,13 @@ export function savedOf(deal) {
 // Verdict strength, best first, for the "best deals first" sort.
 const VERDICT_RANK = { "new-low": 0, strong: 1, routine: 2, "check-list": 3 };
 
-export function filterDeals(deals, query, category, store, minDiscount) {
+export function filterDeals(deals, query, category, store, minDiscount, newLowsOnly) {
   const q = query.trim().toLowerCase();
   return deals.filter((deal) => {
     if (category !== "All" && deal.category !== category) return false;
     if (store !== "All" && deal.store !== store) return false;
     if (discountOf(deal) < minDiscount) return false;
+    if (newLowsOnly && deal.verdict !== "new-low") return false;
     if (q) {
       const hay = `${deal.title} ${deal.store} ${deal.category}`.toLowerCase();
       if (!hay.includes(q)) return false;

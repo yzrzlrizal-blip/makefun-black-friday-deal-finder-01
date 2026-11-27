@@ -138,6 +138,9 @@ a:hover { text-decoration-thickness: 2px; }
   background: #fff;
 }
 
+.newlows { display: flex; align-items: center; gap: 6px; }
+.newlows input { width: 18px; height: 18px; accent-color: var(--green); }
+
 /* Deal grid */
 
 .grid {

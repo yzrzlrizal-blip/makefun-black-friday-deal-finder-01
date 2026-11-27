@@ -20,6 +20,7 @@ const state = {
   store: "All",
   minDiscount: 0,
   sort: "best",
+  newLowsOnly: false,
 };
 
 function newLows() {
@@ -63,13 +64,14 @@ function controls() {
       <label>Store <select id="store">${stores}</select></label>
       <label>Discount <select id="discount">${discounts}</select></label>
       <label>Sort by <select id="sort">${sorts}</select></label>
+      <label class="newlows"><input id="newlows" type="checkbox"${state.newLowsOnly ? " checked" : ""}> New lows only</label>
     </div>
   </section>`;
 }
 
 function listPage() {
   const shown = sortDeals(
-    filterDeals(deals, state.query, state.category, state.store, state.minDiscount),
+    filterDeals(deals, state.query, state.category, state.store, state.minDiscount, state.newLowsOnly),
     state.sort,
   );
   const stats = `<section class="stats">
@@ -95,9 +97,14 @@ function render() {
     const store = document.getElementById("store");
     const discount = document.getElementById("discount");
     const sort = document.getElementById("sort");
+    const newlows = document.getElementById("newlows");
     search.addEventListener("input", () => {
       state.query = search.value;
       refreshGrid();
+    });
+    newlows.addEventListener("change", () => {
+      state.newLowsOnly = newlows.checked;
+      render();
     });
     store.addEventListener("change", () => {
       state.store = store.value;
@@ -124,7 +131,7 @@ function render() {
 
 function refreshGrid() {
   const shown = sortDeals(
-    filterDeals(deals, state.query, state.category, state.store, state.minDiscount),
+    filterDeals(deals, state.query, state.category, state.store, state.minDiscount, state.newLowsOnly),
     state.sort,
   );
   const grid = app.querySelector(".grid");
