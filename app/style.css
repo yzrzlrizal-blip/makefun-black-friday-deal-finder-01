@@ -1,0 +1,287 @@
+/* Bargain Beacon: a dark-navy header with an amber beacon, warm paper cards
+   and a clear verdict on every deal. One file, no web fonts, no images. */
+
+:root {
+  --navy: #14213d;
+  --navy-deep: #0d1526;
+  --amber: #fca311;
+  --amber-soft: #fff3d6;
+  --paper: #fdfbf7;
+  --ink: #1c2333;
+  --muted: #5b6472;
+  --line: #e3ddcf;
+  --green: #0b6e4f;
+  --green-soft: #dff3e8;
+  --blue: #1d4ed8;
+  --blue-soft: #e2eafe;
+  --red: #9b2226;
+  --red-soft: #fbe3e3;
+  --grey-soft: #eceae4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+a { color: var(--blue); }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 26px 0 20px;
+  border-bottom: 5px solid var(--amber);
+}
+
+.brand {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand .beacon { color: var(--amber); }
+
+.tagline {
+  margin: 4px 0 10px;
+  font-size: 17px;
+  color: #d7dce8;
+}
+
+.site-header nav { font-size: 15px; }
+.site-header nav a { color: var(--amber); }
+
+/* Stats + controls */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 20px 0 4px;
+  padding: 12px 16px;
+  background: var(--amber-soft);
+  border: 1px solid #f0d48a;
+  border-radius: 10px;
+}
+
+.stats p { margin: 0; }
+.stats .showing { color: var(--muted); }
+
+.controls { margin: 16px 0 20px; }
+
+.search-label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.search-label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  font: inherit;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 7px 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip.active { background: var(--navy); color: #fff; }
+
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pickers select {
+  margin-left: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Deal grid */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(20, 33, 61, 0.08);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.store { color: var(--navy); }
+.category { color: var(--muted); }
+
+.card h2, .detail h1 {
+  margin: 10px 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--blue); text-decoration: underline; }
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.price { font-size: 28px; font-weight: 800; color: var(--navy); }
+.prices.big .price { font-size: 40px; }
+.was { color: var(--muted); text-decoration: line-through; font-size: 17px; }
+.pct {
+  padding: 2px 8px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  background: var(--red);
+  border-radius: 6px;
+}
+
+.save { margin: 4px 0 0; font-weight: 700; color: var(--green); }
+.term { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+
+.verdict-line { margin: 12px 0 0; }
+.verdict {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+}
+.verdict-new-low { background: var(--green); color: #fff; }
+.verdict-strong { background: var(--green-soft); color: var(--green); }
+.verdict-routine { background: var(--grey-soft); color: var(--muted); }
+.verdict-check-list { background: var(--red-soft); color: var(--red); }
+.verdict-note { font-size: 13.5px; color: var(--muted); }
+
+.evidence { margin: 8px 0 0; font-size: 14.5px; }
+.checked { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+.actions { margin: auto 0 0; padding-top: 14px; }
+.buy {
+  display: inline-block;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.buy:hover { background: var(--navy-deep); }
+.details { margin-left: 12px; font-size: 14.5px; }
+
+.empty { font-size: 18px; padding: 30px 0; }
+
+/* Detail page */
+
+.detail { padding: 22px 0 8px; }
+.detail .back { margin: 0 0 14px; }
+.detail h1 { font-size: 30px; }
+.detail .prices.big { margin-top: 6px; }
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 18px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+
+.same { margin-top: 26px; }
+.same h2 { font-size: 19px; }
+.same ul { padding-left: 20px; }
+.same li { margin-bottom: 6px; }
+
+/* Footer */
+
+footer {
+  margin-top: 40px;
+  padding: 22px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Phones */
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .brand { font-size: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { flex-direction: column; gap: 2px; }
+  .pickers { flex-direction: column; gap: 10px; }
+  .pickers select { width: 100%; margin: 4px 0 0; }
+  .detail h1 { font-size: 24px; }
+  .prices.big .price { font-size: 32px; }
+}
